@@ -179,8 +179,28 @@ public class MaterialGenerator extends SlimefunItem implements InventoryBlock, R
         };
     }
 
+    /**
+     * The id used for machine-speed.yml of the Slimefun fork: a compressed generator uses its original generator.
+     */
+    @Nonnull
+    public String getSpeedId() {
+        return base != null ? base.getSpeedId() : getId();
+    }
+
+    /**
+     * The ticks per cycle after the speed of machine-speed.yml (the rate setting is the base).
+     */
+    private int getSpeedRate() {
+        return SpeedHook.ticks(getSpeedId(), getRate());
+    }
+
     @Override
     public void preRegister() {
+        // compressed generators follow their original generator and are not listed on their own
+        if (base == null) {
+            SpeedHook.register(getId());
+        }
+
         // Created here instead of the constructor, so the output item is already set.
         createPreset(this, this::constructMenu);
         addItemHandler(onBlockBreak());
@@ -207,7 +227,7 @@ public class MaterialGenerator extends SlimefunItem implements InventoryBlock, R
         }
 
         Location l = b.getLocation();
-        int total = getRate();
+        int total = getSpeedRate();
         int current = progress.getOrDefault(l, 0) + 1;
 
         // the free space is only counted when a cycle is finished
@@ -283,7 +303,7 @@ public class MaterialGenerator extends SlimefunItem implements InventoryBlock, R
         }
 
         String output = multiplier > 1 ? "&7Output: &e" + multiplier + " &7items per cycle" : "&7Output: &e1 &7item per cycle";
-        return new CustomItemStack(icon, "&aGenerating...", "", "&7Progress: &e" + current + "&7/&e" + getRate() + " t", output);
+        return new CustomItemStack(icon, "&aGenerating...", "", "&7Progress: &e" + current + "&7/&e" + getSpeedRate() + " t", output);
     }
 
     public final MaterialGenerator setItem(@Nonnull Material material) {

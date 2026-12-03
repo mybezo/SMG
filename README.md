@@ -29,7 +29,7 @@
 |---|---|
 | **Server** | Spigot or Paper, Minecraft **1.16 – 26.3** |
 | **Java** | **21** or newer |
-| **Slimefun** | [Slimefun4-Gugu](https://github.com/mybezo/Slimefun4-Gugu), download it from [resources.guizhanss.com](https://resources.guizhanss.com/plugin/Slimefun4) |
+| **Slimefun** | [Slimefun4-Gugu (mybezo edition)](https://github.com/mybezo/Slimefun4-Gugu), download the [latest build](https://github.com/mybezo/Slimefun4-Gugu/releases/tag/exp) |
 
 > [!IMPORTANT]
 > The official Slimefun4 is **not** supported. This addon uses the block storage API
@@ -173,6 +173,14 @@ Restart the server after changing it.
 > [!NOTE]
 > If you update from an older version, `Items.yml` keeps the old values. Change them
 > by hand, or delete a generator's entry to get the new default.
+
+## ⚡ Machine speed
+
+The speed of the generators is set by the [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu), not by this addon: edit
+`plugins/Slimefun/machine-speed.yml` or use `/sf tick speed <generator id> <multiplier>` (`1` = the `rate` of the generator,
+`2` = twice as fast). The `rate` in `Items.yml` stays the base time, and compressed generators use the speed of their
+original generator. A generator never needs less than one Slimefun tick per cycle. Generators do not use energy, and no item
+is changed. On a Slimefun without that feature the generators run at their `rate`.
 
 ## 🛠️ Building from source
 
